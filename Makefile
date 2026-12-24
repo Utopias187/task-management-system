@@ -9,4 +9,10 @@ $(TARGET): $(SRC)
 	$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
 
 clean:
+ifeq ($(OS),Windows_NT)
 	del /Q $(TARGET).exe 2>nul || exit 0
+else
+	rm -f $(TARGET)
+endif
+
+.PHONY: all clean
